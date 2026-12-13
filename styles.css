@@ -342,14 +342,15 @@ footer b{color:var(--ink)}
 .foot-legal:hover{color:var(--ink)}
 
 /* crédito de diseño en el footer */
-.foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+/* en escritorio el logo cuelga debajo sin mover "© HoraFit 2026" de su sitio */
+.foot-right{position:relative;display:flex;flex-direction:column;align-items:flex-end}
 /* 1.3em: la altura de mayúscula del SVG iguala la de Montserrat a 15px */
-.foot-credit{display:block;height:1.3em;width:auto}
+.foot-credit{display:block;height:1.3em;width:auto;position:absolute;top:100%;right:0;margin-top:6px}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) .foot-credit{filter:invert(1)}
 }
 :root[data-theme="dark"] .foot-credit{filter:invert(1)}
 @media (max-width: 768px){
-  .foot-right{align-items:center;gap:0}
-  .foot-credit{margin-top:1.6em} /* una línea en blanco debajo de © HoraFit 2026 */
+  .foot-right{align-items:center}
+  .foot-credit{position:static;height:1.1em;margin-top:1.6em} /* una línea en blanco debajo de © HoraFit 2026 */
 }
